@@ -4,9 +4,7 @@ import numpy as np
 import joblib
 import plotly.graph_objects as go
 
-# -----------------------------
-# PAGE CONFIG
-# -----------------------------
+
 
 st.set_page_config(
     page_title="Smart Health Risk Prediction",
@@ -14,15 +12,10 @@ st.set_page_config(
     layout="wide"
 )
 
-# -----------------------------
-# LOAD MODEL
-# -----------------------------
 
 model = joblib.load("models/health_model.pkl")
 
-# -----------------------------
-# CUSTOM CSS
-# -----------------------------
+
 
 st.markdown("""
 <style>
@@ -51,9 +44,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# -----------------------------
-# HEADER
-# -----------------------------
+
 
 st.markdown("""
 <div class="header">
@@ -62,9 +53,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# -----------------------------
-# SIDEBAR
-# -----------------------------
+
 
 with st.sidebar:
 
@@ -75,7 +64,7 @@ with st.sidebar:
     st.markdown("---")
 
     st.markdown("""
-### 💡 Health Tips
+
 
 ✅ Exercise Daily
 
@@ -88,9 +77,7 @@ with st.sidebar:
 ✅ Get Regular Checkups
 """)
 
-# -----------------------------
-# INPUT SECTION
-# -----------------------------
+
 
 st.subheader("👤 Patient Information")
 st.caption("Enter patient health details")
@@ -161,9 +148,7 @@ predict_btn = st.button(
     use_container_width=True
 )
 
-# -----------------------------
-# PREDICTION
-# -----------------------------
+
 
 if predict_btn:
 
@@ -242,9 +227,7 @@ if predict_btn:
         f"{diabetes_probability}%"
     )
 
-    # -----------------------------
-    # GAUGE
-    # -----------------------------
+  
 
     gauge = go.Figure(go.Indicator(
         mode="gauge+number",
@@ -268,10 +251,7 @@ if predict_btn:
         use_container_width=True
     )
 
-    # -----------------------------
-    # REPORT
-    # -----------------------------
-
+    
     report = pd.DataFrame({
         "Parameter": [
             "Gender",
@@ -313,9 +293,7 @@ if predict_btn:
         "text/csv"
     )
 
-    # -----------------------------
-    # RECOMMENDATIONS
-    # -----------------------------
+    
 
     st.markdown("## 💡 Recommendations")
 
@@ -355,9 +333,7 @@ Consult a healthcare professional
 • Adopt healthy lifestyle changes
 """)
 
-# -----------------------------
-# FOOTER
-# -----------------------------
+
 
 st.markdown("---")
 
